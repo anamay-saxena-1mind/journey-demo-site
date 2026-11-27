@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and Trust | Brindlecove Concierge</title>
+<meta name="description" content="How Brindlecove protects customer data: SOC 2 Type II, single sign-on, data retention controls, encryption at rest and in transit, and our subprocessor list.">
+<script defer src="https://launcher.dev.1mind.com/deployment-8zk2qqwzxs"></script>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2933;background:#fbfaf7;line-height:1.6}
+header{background:#1d3a34}
+nav{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+nav a{color:#dbe8e1;text-decoration:none}
+nav a:hover,nav a[aria-current]{color:#fff;text-decoration:underline}
+nav a.brand{font-weight:700;color:#fff;margin-right:auto;text-decoration:none}
+main{max-width:960px;margin:0 auto;padding:32px 20px}
+h1{font-size:2.2rem;line-height:1.2;margin-top:0}
+h2{margin-top:2rem}
+.lead{font-size:1.2rem;color:#3e4c59}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #e3e0d8;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1eee6}
+.table-wrap{overflow-x:auto}
+a{color:#1d6b58}
+footer{border-top:1px solid #e3e0d8;text-align:center;padding:24px 20px;color:#5f6b73;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a class="brand" href="../">Brindlecove</a>
+<a href="../">Home</a>
+<a href="../pricing/">Pricing</a>
+<a href="./" aria-current="page">Security</a>
+<a href="../customers/">Customers</a>
+</nav>
+</header>
+<main>
+<h1>Security and trust at Brindlecove</h1>
+<p class="lead">Concierge talks to your prospects on your behalf, so we treat their data and yours with the same care you would. This page summarizes our security program for reviewers and procurement teams.</p>
+
+<h2>SOC 2 Type II</h2>
+<p>Brindlecove completes a SOC 2 Type II audit every year, covering the Security, Availability and Confidentiality trust services criteria. The audit is performed by an independent accounting firm and covers a twelve-month observation window. Customers and prospects can request the latest report under a mutual nondisclosure agreement. We also maintain a completed standard security questionnaire so your review can start the same day.</p>
+
+<h2>Single sign-on and access control</h2>
+<p>Enterprise workspaces support single sign-on through SAML 2.0 and OpenID Connect, and user provisioning through SCIM. Administrators can require single sign-on for every member, which disables password login for the workspace. Role-based access lets you separate who can edit playbooks, who can read transcripts and who can export lead data. Every administrative change is recorded in an audit log that admins can export.</p>
+<p>Inside Brindlecove, production access is limited to a small on-call engineering group, requires hardware security keys, and is granted for a limited time through an approval workflow.</p>
+
+<h2>Data retention</h2>
+<p>Conversation transcripts and lead details are kept for 13 months by default. Enterprise customers can set a retention period anywhere from 30 days to 36 months, and the setting applies to existing data as well as new conversations. When a website visitor asks for their data to be deleted, we complete the request within 7 days. When a contract ends, all customer data is deleted within 30 days, and backups age out within a further 35 days.</p>
+
+<h2>Encryption</h2>
+<p>All customer data is encrypted at rest with AES-256 and in transit with TLS 1.2 or higher. Encryption keys are managed in a dedicated key management service and rotated every year. Enterprise customers can bring their own encryption key and revoke it at any time, which makes their data unreadable to Brindlecove.</p>
+
+<h2>Subprocessors</h2>
+<p>We use a small number of subprocessors to run the service. We give customers 30 days' notice by email before adding a new one.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Category</th><th>Purpose</th><th>Data location</th></tr>
+</thead>
+<tbody>
+<tr><td>Cloud infrastructure provider</td><td>Application hosting, databases and backups</td><td>United States or European Union, by customer choice</td></tr>
+<tr><td>Large language model provider</td><td>Generating answers; no customer data is used for model training</td><td>United States</td></tr>
+<tr><td>Transactional email provider</td><td>Meeting invitations and notification emails</td><td>United States</td></tr>
+<tr><td>Error monitoring provider</td><td>Application error tracking with personal data removed</td><td>United States</td></tr>
+<tr><td>Customer support platform</td><td>Support tickets and help center</td><td>United States</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Reporting a vulnerability</h2>
+<p>If you believe you have found a security issue, email security@brindlecove.example. We acknowledge reports within two business days and do not take legal action against good-faith research.</p>
+<p>See which plan includes these controls on our <a href="../pricing/">pricing page</a>.</p>
+</main>
+<footer>
+<p>Demo site for internal testing. Not a real company.</p>
+</footer>
+</body>
+</html>
