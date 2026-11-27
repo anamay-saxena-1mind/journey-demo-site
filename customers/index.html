@@ -23,6 +23,10 @@ h1{font-size:2.2rem;line-height:1.2;margin-top:0}
 blockquote{margin:12px 0 0;padding-left:14px;border-left:3px solid #1d6b58;color:#3e4c59}
 a{color:#1d6b58}
 footer{border-top:1px solid #e3e0d8;text-align:center;padding:24px 20px;color:#5f6b73;font-size:.9rem}
+#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 16px;background:#fff;border:1px solid #e3e0d8;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:10}
+#cookie-banner[hidden]{display:none}
+#cookie-banner p{margin:0;font-size:.95rem}
+#cookie-banner button{flex:none;padding:8px 16px;border:0;border-radius:6px;background:#1d6b58;color:#fff;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -85,5 +89,22 @@ footer{border-top:1px solid #e3e0d8;text-align:center;padding:24px 20px;color:#5
 <footer>
 <p>Demo site for internal testing. Not a real company.</p>
 </footer>
+<div id="cookie-banner" role="region" aria-label="Cookie consent" hidden>
+<p>This demo site uses cookies so the assistant can remember which pages you viewed.</p>
+<button type="button" id="cookie-accept">Accept</button>
+</div>
+<script>
+// The 1mind launcher treats the consent_granted cookie as consent on later page loads, and the event as consent on this one.
+(function () {
+  if (document.cookie.split(';').some(function (c) { return c.trim().indexOf('consent_granted=') === 0 })) return
+  var banner = document.getElementById('cookie-banner')
+  banner.hidden = false
+  document.getElementById('cookie-accept').addEventListener('click', function () {
+    document.cookie = 'consent_granted=1; path=/; max-age=31536000; SameSite=Lax'
+    window.dispatchEvent(new Event('onemind-consent-granted'))
+    banner.hidden = true
+  })
+})()
+</script>
 </body>
 </html>
