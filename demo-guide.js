@@ -32,13 +32,6 @@
       matches: function (s) { return s.campaign === 'zoom-abm' },
     },
     {
-      name: 'Webinar attendee',
-      rule: 'Arrived from the webinar email (utm_campaign=after-hours-webinar)',
-      title: 'Thanks for joining the webinar',
-      teaser: 'Want the after-hours pipeline audit from the webinar? I can set it up in two minutes.',
-      matches: function (s) { return s.campaign === 'after-hours-webinar' },
-    },
-    {
       name: 'Returning pricing buyer',
       rule: 'Page is home and the visitor already viewed pricing',
       title: 'Picking up where you left off',
@@ -113,8 +106,6 @@
     if (!hasConsent()) return ['Accept the cookie banner first. Nothing about the visit is remembered until the visitor agrees.']
     if (match && match.name === 'Zoom team')
       return ['This visitor clicked a link from our outreach to Zoom. The widget greets the Zoom team by name and the conversation is tailored to a global sales team.', 'Try: click "How would this work on our site?"']
-    if (match && match.name === 'Webinar attendee')
-      return ['This visitor came from the webinar follow-up email. The widget leads with the audit offered on the webinar.', 'Try: click "What\'s in the pipeline audit?"']
     if (page.type === 'home' && s.visitedPricing)
       return ['They left and came back. The widget remembers they looked at pricing and security, and picks up from there.', 'Try: open the widget and ask "We expect about 6,000 conversations a month and our IT team needs SSO."']
     if (page.type === 'home')
@@ -212,10 +203,8 @@
     ]))
 
     var zoom = new URL('./?utm_source=outbound&utm_medium=email&utm_campaign=zoom-abm', ROOT).href
-    var webinar = new URL('./?utm_source=newsletter&utm_medium=email&utm_campaign=after-hours-webinar', ROOT).href
     var links = el('div', { class: 'dg-links' }, [
       el('a', { href: zoom }, [document.createTextNode('Zoom outreach link'), el('small', { text: 'utm_campaign=zoom-abm' })]),
-      el('a', { href: webinar }, [document.createTextNode('Webinar email link'), el('small', { text: 'utm_campaign=after-hours-webinar' })]),
     ])
     var reset = el('button', { type: 'button' }, [document.createTextNode('Start a new visitor'), el('small', { text: 'Clears cookies and history on this site, then opens Home' })])
     reset.addEventListener('click', startOver)
