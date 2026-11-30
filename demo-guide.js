@@ -105,7 +105,7 @@
   function step(s, match) {
     if (!hasConsent()) return ['Accept the cookie banner first. Nothing about the visit is remembered until the visitor agrees.']
     if (match && match.name === 'Zoom team')
-      return ['This visitor clicked a link from our outreach to Zoom. The widget greets the Zoom team by name and the conversation is tailored to a global sales team.', 'Try: click "How would this work on our site?"']
+      return ['This visitor clicked a link from our outreach to Zoom. The widget greets the Zoom team by name and the conversation is tailored to a global sales team.', 'Try: click "How would it work for us?"']
     if (page.type === 'home' && s.visitedPricing)
       return ['They left and came back. The widget remembers they looked at pricing and security, and picks up from there.', 'Try: open the widget and ask "We expect about 6,000 conversations a month and our IT team needs SSO."']
     if (page.type === 'home')
