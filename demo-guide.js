@@ -105,9 +105,9 @@
   function step(s, match) {
     if (!hasConsent()) return ['Accept the cookie banner first. Nothing about the visit is remembered until the visitor agrees.']
     if (match && match.name === 'Zoom team')
-      return ['This visitor clicked a link from our outreach to Zoom. The widget greets the Zoom team by name and the conversation is tailored to a global sales team.', 'Try: click "How would it work for us?"']
+      return ['This visitor clicked a link from our outreach to Zoom. The widget greets the Zoom team by name and the conversation is tailored to a global sales team.', 'Try: click "See the Zoom walkthrough". The Superhuman opens with a greeting written for Zoom.']
     if (page.type === 'home' && s.visitedPricing)
-      return ['They left and came back. The widget remembers they looked at pricing and security, and picks up from there.', 'Try: open the widget and ask "We expect about 6,000 conversations a month and our IT team needs SSO."']
+      return ['They left and came back. The widget remembers they looked at pricing and security, and picks up from there.', 'Try: click "Find my plan". It welcomes them back and asks the two questions that pick a plan.']
     if (page.type === 'home')
       return ['First visit. Even before any history, the widget\'s copy is written for the page the visitor is on.', 'Next: open Security, then Pricing.']
     if (page.type === 'pricing' && s.scroll < 75)
@@ -115,7 +115,7 @@
     if (page.type === 'pricing')
       return ['They reached the offer, so the widget switched to the coupon in real time, without a reload.', 'Next: leave the site, then come back to Home.']
     if (page.type === 'case-study')
-      return ['Reading customer stories. The widget offers the story closest to the visitor\'s business.', 'Try: open the widget and say "We sell billing software to medical clinics."']
+      return ['Reading customer stories. The widget offers the story closest to the visitor\'s business.', 'Try: click "Talk Now". It asks which customer is closest to you, then quotes that story\'s result.']
     return ['The widget\'s copy is written from this page. Next: Pricing.']
   }
 
