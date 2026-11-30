@@ -236,8 +236,13 @@
   }
 
   function start() {
-    document.body.appendChild(guide)
-    document.body.appendChild(toggle)
+    // A shadow root keeps the narration out of the page text the 1mind launcher sends to the assistant.
+    var host = el('div', { class: 'ph-no-autocapture', 'data-ph-no-autocapture': '' })
+    var shadow = host.attachShadow({ mode: 'open' })
+    shadow.appendChild(el('link', { rel: 'stylesheet', href: new URL('demo-guide.css', ROOT).href }))
+    shadow.appendChild(guide)
+    shadow.appendChild(toggle)
+    document.body.appendChild(host)
     var stored = read(OPEN_KEY)
     setOpen(stored === null ? innerWidth > 900 : stored)
     toggle.addEventListener('click', function () { setOpen(guide.hasAttribute('data-closed')) })
